@@ -1,16 +1,23 @@
-print("1 = usd")
-print("2 = Dinar")
-print("3 = Dhiram")
+import streamlit as st
+
+st.title("Currency Converter")
+
+st.write("1 = USD")
+st.write("2 = Dinar")
+st.write("3 = Dirham")
 
 usd = 90.79
-Dinar = 296.20
-Dhiram = 24.71
+dinar = 296.20
+dhiram = 24.71
 
-choose = int(input("1,2,3:- "))
-Amount = int(input("Entre amount:- "))
-if choose == 1:
-    print(Amount * usd)
-elif choose == 2:
-    print(Amount * Dinar)
-elif choose == 3:
-    print(Amount * Dhiram)
+# Input lene ke liye Streamlit ke functions
+choose = st.number_input("Choose currency (1, 2, or 3)", min_value=1, max_value=3, step=1)
+amount = st.number_input("Enter amount", min_value=0)
+
+if st.button("Calculate"):
+    if choose == 1:
+        st.success(f"Result: {amount * usd}")
+    elif choose == 2:
+        st.success(f"Result: {amount * dinar}")
+    elif choose == 3:
+        st.success(f"Result: {amount * dhiram}")
